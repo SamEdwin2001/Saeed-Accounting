@@ -124,11 +124,11 @@ export const CORPORATE_TAX_REGISTRATION = {
   leadLinks: [
     {
       text: 'Corporate Tax Registration in Dubai',
-      href: '/blog/uae-corporate-tax-registration-in-dubai',
+      href: '/blog/corporate-tax-registration-requirements-process-dubai-uae',
     },
     {
       text: 'Corporate Tax Registration',
-      href: '/blog/uae-corporate-tax-registration-in-dubai',
+      href: '/blog/corporate-tax-registration-requirements-process-dubai-uae',
     },
   ],
 
