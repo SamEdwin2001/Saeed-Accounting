@@ -305,6 +305,92 @@ a.blog-card__cat:hover {
   overflow-wrap: break-word;
 }
 
+/* ------------------------------------------------------------
+   Share row at the foot of a post
+   ------------------------------------------------------------ */
+.blog-share {
+  margin-top: 2.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.blog-share__label {
+  margin: 0 0 0.9rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.blog-share__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.blog-share__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.blog-share__btn:hover {
+  background: var(--orange-dark);
+}
+
+.blog-share__nets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.blog-share__net {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+  background: var(--card-bg);
+  color: var(--ink);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.blog-share__net:hover {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #fff;
+}
+
+/* Announcement text for screen readers: present in the accessibility tree,
+   absent from the page. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The share row already draws a rule above itself, so the "Back to all posts"
+   line directly below it must not draw a second one. */
+.blog-share + .blog-article__back {
+  margin-top: 1.6rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
 .blog-article__back {
   margin-top: 2.6rem;
   padding-top: 1.6rem;

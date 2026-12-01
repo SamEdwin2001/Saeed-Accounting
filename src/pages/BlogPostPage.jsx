@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import BlogLeadForm from '../components/BlogLeadForm.jsx'
 import PageBanner from '../components/PageBanner.jsx'
 import Seo from '../components/Seo.jsx'
+import SharePost from '../components/SharePost.jsx'
 import { api } from '../admin/api.js'
 import './blog.css'
 
@@ -279,6 +280,8 @@ export default function BlogPostPage() {
               onClick={routeInternalLinks}
               dangerouslySetInnerHTML={{ __html: toHtml(post.content) }}
             />
+
+            <SharePost title={post.title} />
 
             <p className="blog-article__back">
               <Link className="card__link" to="/blog">
