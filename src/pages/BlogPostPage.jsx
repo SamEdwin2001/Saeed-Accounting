@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 
+import BlogLeadForm from '../components/BlogLeadForm.jsx'
 import PageBanner from '../components/PageBanner.jsx'
 import Seo from '../components/Seo.jsx'
 import { api } from '../admin/api.js'
@@ -253,7 +254,7 @@ export default function BlogPostPage() {
       <PageBanner title={post.title} parent={{ label: 'Blog', to: '/blog' }} />
 
       <section className="section blog">
-        <div className="container">
+        <div className="container blog-layout">
           <article className="blog-article">
             {(post.date || post.categories.length > 0) && (
               <p className="blog-article__meta">
@@ -285,6 +286,12 @@ export default function BlogPostPage() {
               </Link>
             </p>
           </article>
+
+          {/* Sticky on a desktop so the ask stays in view down a long post;
+              below the article on a phone, where there is no second column. */}
+          <aside className="blog-aside">
+            <BlogLeadForm postTitle={post.title} />
+          </aside>
         </div>
       </section>
     </>
