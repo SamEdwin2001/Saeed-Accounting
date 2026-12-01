@@ -321,11 +321,19 @@ a.blog-card__cat:hover {
 /* ------------------------------------------------------------
    Enquiry card beside the article
    ------------------------------------------------------------ */
-.blog-aside {
-  position: sticky;
-  /* Clears the fixed header, which would otherwise crop the card's heading
-     once it sticks. */
-  top: calc(var(--header-h) + 1.5rem);
+/* Sticky only while the card actually fits between the header and the bottom
+   of the viewport. On a laptop screen it does not: the card is taller than
+   what is left below the header, so sticking it pinned the overflow — the
+   submit button included — permanently off the bottom of the screen, with no
+   way to scroll to it. Above this height the card fits and can stick; below
+   it, it scrolls with the article like any other content. */
+@media (min-height: 760px) {
+  .blog-aside {
+    position: sticky;
+    /* Clears the fixed header, which would otherwise crop the card's heading
+       once it sticks. */
+    top: calc(var(--header-h) + 1.5rem);
+  }
 }
 
 .blog-lead {
