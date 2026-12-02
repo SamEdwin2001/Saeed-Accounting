@@ -167,7 +167,12 @@ a.blog-card__cat:hover {
    own, so the pair reads as one block on the very wide site container. */
 .blog-layout {
   display: grid;
-  grid-template-columns: minmax(0, 820px) 360px;
+  /* The rail is a range, not a fixed track: between the two-column breakpoint
+     and the width where 820 + 360 + the gap actually fits, a fixed 360px rail
+     ate into the article and squeezed it to ~590px. Letting the rail shrink to
+     290px keeps the measure readable on a 1280px laptop, which is where most
+     desktop readers are. */
+  grid-template-columns: minmax(0, 820px) minmax(290px, 360px);
   gap: 3.5rem;
   justify-content: center;
   align-items: start;
@@ -289,10 +294,39 @@ a.blog-card__cat:hover {
   font-weight: 700;
 }
 
+/* Author-written HTML carries whatever dimensions were pasted with it, so an
+   image wider than the column would otherwise overflow the page. */
 .blog-article__body img {
+  max-width: 100%;
   height: auto;
   margin: 1.6rem 0;
   border-radius: 10px;
+}
+
+/* An embed (a YouTube video, a map) arrives with hard width/height attributes
+   for a desktop column. Hold the ratio and let it shrink with the page. */
+.blog-article__body :where(iframe, video, embed, object) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.6rem 0;
+  border-radius: 10px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+/* Long unbroken strings — a pasted URL, a reference number — cannot wrap at a
+   space and would otherwise widen the whole column. break-word only breaks a
+   word that would overflow on its own, so ordinary prose still wraps normally;
+   `anywhere` would also let it shrink the column itself. */
+.blog-article__body :where(p, li, td, th, h2, h3, h4) {
+  overflow-wrap: break-word;
+}
+
+/* A <pre> block keeps its own formatting, so it scrolls rather than wraps. */
+.blog-article__body :where(pre) {
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .blog-article__body blockquote {
@@ -303,10 +337,25 @@ a.blog-card__cat:hover {
   font-style: italic;
 }
 
-.blog-article__body table {
+/* A table the author wrote for a desktop column cannot shrink past the width
+   of its own cells, so on a phone it pushed the whole page sideways. Each one
+   scrolls inside its own box instead, leaving the page itself fixed. */
+.blog-article__body :where(table) {
+  display: block;
   width: 100%;
+  max-width: 100%;
   margin-bottom: 1.5rem;
+  overflow-x: auto;
   border-collapse: collapse;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* display:block on the table drops the default table layout from its rows, so
+   the inner table element is restored for the cells to lay out against. */
+.blog-article__body :where(table) > :where(thead, tbody, tfoot) {
+  display: table;
+  width: 100%;
+  min-width: max-content;
 }
 
 .blog-article__body th,
@@ -666,15 +715,29 @@ a.blog-card__cat:hover {
   margin-bottom: 0;
 }
 
-/* The card is the full width of the page below this, where a sticky position
-   and a 360px track make no sense. */
-@media (max-width: 1100px) {
+/* Tighten the column gap before dropping the rail entirely — at this width the
+   two columns still fit, they just need less air between them. */
+@media (max-width: 1280px) {
+  .blog-layout {
+    gap: 2.2rem;
+  }
+}
+
+/* Below this the rail would be narrower than its own content, so the page
+   becomes one column and the rail follows the article. */
+@media (max-width: 1024px) {
   .blog-layout {
     grid-template-columns: minmax(0, 820px);
   }
 
   .blog-aside {
     max-width: 820px;
+  }
+}
+
+@media (max-width: 900px) {
+  .blog-article__title {
+    font-size: clamp(1.45rem, 5vw, 2rem);
   }
 }
 
@@ -687,5 +750,56 @@ a.blog-card__cat:hover {
   .blog-chip {
     padding: 0.45rem 1.1rem;
     font-size: 0.78rem;
+  }
+
+  /* The banner's padding is tuned to the desktop header; on a phone the header
+     is shorter and the gap above the image reads as a hole. */
+  .blog--lead {
+    padding-top: calc(var(--header-h) + 0.9rem);
+  }
+
+  .blog-lead,
+  .blog-widget {
+    padding: 1.3rem 1.1rem;
+  }
+
+  /* A long uppercase title wraps to four or five lines in the trail on a
+     phone, pushing the article down for no gain — the current page is named
+     by the <h1> directly below it. */
+  .blog-article__crumb .breadcrumb__current {
+    display: none;
+  }
+
+  /* The separator that preceded the hidden title would otherwise be left
+     dangling at the end of the trail ("Home / Blog /"). */
+  .blog-article__crumb > .breadcrumb__sep:nth-last-child(2) {
+    display: none;
+  }
+
+  .blog-share__row {
+    gap: 0.8rem;
+  }
+
+  .blog-share__btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+/* Small phones — 320-380px, where a 64px thumbnail plus text is tight and the
+   category pills crowd. */
+@media (max-width: 400px) {
+  .blog-widget__thumb {
+    width: 52px;
+    height: 52px;
+  }
+
+  .blog-widget__cat {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.72rem;
+  }
+
+  .blog-article__meta {
+    gap: 0.45rem;
   }
 }
