@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 
 import BlogLeadForm from '../components/BlogLeadForm.jsx'
+import BlogSidebar from '../components/BlogSidebar.jsx'
 import PageBanner from '../components/PageBanner.jsx'
 import Seo from '../components/Seo.jsx'
 import SharePost from '../components/SharePost.jsx'
@@ -316,6 +317,7 @@ export default function BlogPostPage() {
               below the article on a phone, where there is no second column. */}
           <aside className="blog-aside">
             <BlogLeadForm postTitle={post.title} />
+            <BlogSidebar currentSlug={post.slug} />
           </aside>
         </div>
       </section>

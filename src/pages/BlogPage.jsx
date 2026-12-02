@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 
 import PageBanner from '../components/PageBanner.jsx'
 import Img from '../components/Img.jsx'
@@ -21,12 +21,25 @@ const formatDate = (d) =>
  * Posts come from the admin panel rather than a data file, so this fetches on
  * mount. Filtering happens in the browser: the whole published set is already
  * here, and a round trip per chip would make the filter feel slower than it is.
+ *
+ * The active chip lives in the URL as ?category=, not in component state, so a
+ * category can be linked to from elsewhere — the sidebar on a post does exactly
+ * that. It also means the back button steps back through filters and a filtered
+ * list can be shared or bookmarked.
  */
 export default function BlogPage() {
   const [posts, setPosts] = useState([])
   const [categories, setCategories] = useState([])
-  const [active, setActive] = useState('All')
+  const [params, setParams] = useSearchParams()
   const [state, setState] = useState('loading') // 'loading' | 'ready' | 'error'
+
+  const active = params.get('category') || 'All'
+
+  /* Replace rather than push for the chips: the filter is a view of one page,
+     so a visitor who tried four chips should not have to press back four times
+     to leave. A link from elsewhere still arrives as its own entry. */
+  const choose = (c) =>
+    setParams(c === 'All' ? {} : { category: c }, { replace: true })
 
   useEffect(() => {
     let cancelled = false
@@ -75,7 +88,7 @@ export default function BlogPage() {
                   role="tab"
                   aria-selected={active === c}
                   className={`blog-chip ${active === c ? 'is-active' : ''}`}
-                  onClick={() => setActive(c)}
+                  onClick={() => choose(c)}
                 >
                   {c}
                 </button>
