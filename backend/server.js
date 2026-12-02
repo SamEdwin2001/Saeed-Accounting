@@ -282,11 +282,13 @@ if (existsSync(join(DIST, 'index.html'))) {
 
       /* The body is already sanitised on save (routes/blog.js), which is what
          the client renders too — this injects the same HTML it would. */
+      /* Image first, then the heading — the order the client renders, so the
+         markup a crawler reads matches the page a reader gets. */
       const body = [
         '<div id="root">',
         '<article class="blog-article">',
-        bodyHasH1 ? '' : `<h1>${escapeHtml(row.title)}</h1>`,
         row.image ? `<img src="${escapeHtml(row.image)}" alt="${escapeHtml(row.title)}">` : '',
+        bodyHasH1 ? '' : `<h1>${escapeHtml(row.title)}</h1>`,
         `<div class="blog-article__body">${row.content ?? ''}</div>`,
         '</article>',
         '</div>',

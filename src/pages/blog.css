@@ -188,11 +188,33 @@ a.blog-card__cat:hover {
   font-weight: 500;
 }
 
+/* A post leads with its image rather than the cream PageBanner strip, so this
+   page has nothing to sit under the fixed, transparent header — without the
+   banner's padding the image would start beneath it. */
+.blog--lead {
+  padding-top: calc(var(--header-h) + 1.6rem);
+}
+
 .blog-article__hero {
   width: 100%;
-  margin-bottom: 2rem;
+  margin-bottom: 1.8rem;
   border-radius: var(--radius-card);
   background: #f2f2f2;
+}
+
+/* Trail and headline, below the image. The <h1> is the page's only one — the
+   banner that used to carry it is not rendered on a post. */
+.blog-article__crumb {
+  margin-bottom: 0.8rem;
+}
+
+.blog-article__title {
+  margin: 0 0 1.2rem;
+  color: var(--ink);
+  font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
 }
 
 /* The body is author-written HTML, so every tag it might contain needs a rule

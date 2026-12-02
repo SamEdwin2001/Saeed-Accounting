@@ -252,11 +252,37 @@ export default function BlogPostPage() {
         path={`/blog/${post.slug}`}
       />
 
-      <PageBanner title={post.title} parent={{ label: 'Blog', to: '/blog' }} />
+      {/* A post leads with its image, so the shared PageBanner — a cream strip
+          carrying the trail and the <h1> — would put a second, competing
+          headline above it. The same two pieces are rendered below the image
+          instead, which is why this page does not use that component.
 
-      <section className="section blog">
+          With no banner to clear, the header (fixed, transparent over the
+          banner on other pages) now sits over the top of the image, so the
+          section pads itself down by the header's height. */}
+      <section className="section blog blog--lead">
         <div className="container blog-layout">
           <article className="blog-article">
+            {post.image && (
+              <img className="blog-article__hero" src={post.image} alt={post.title} />
+            )}
+
+            <nav className="breadcrumb blog-article__crumb" aria-label="Breadcrumb">
+              <Link to="/">Home</Link>
+              <span className="breadcrumb__sep" aria-hidden="true">
+                /
+              </span>
+              <Link to="/blog">Blog</Link>
+              <span className="breadcrumb__sep" aria-hidden="true">
+                /
+              </span>
+              <span className="breadcrumb__current" aria-current="page">
+                {post.title}
+              </span>
+            </nav>
+
+            <h1 className="blog-article__title">{post.title}</h1>
+
             {(post.date || post.categories.length > 0) && (
               <p className="blog-article__meta">
                 {post.date && <span>{formatDate(post.date)}</span>}
@@ -266,10 +292,6 @@ export default function BlogPostPage() {
                   </Link>
                 ))}
               </p>
-            )}
-
-            {post.image && (
-              <img className="blog-article__hero" src={post.image} alt={post.title} />
             )}
 
             {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions --
