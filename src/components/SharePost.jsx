@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, Facebook, LinkIcon, LinkedIn, WhatsApp, XLogo } from './Icons.jsx'
 
 /**
- * Share row at the foot of a blog post.
+ * Share row under a blog post's date and categories.
  *
  * The primary button is the native share sheet where the browser has one —
  * on a phone that is the control people already know, and it reaches whatever

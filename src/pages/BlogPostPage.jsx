@@ -295,6 +295,8 @@ export default function BlogPostPage() {
               </p>
             )}
 
+            <SharePost title={post.title} />
+
             {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions --
                 the handler only upgrades links that are already keyboard
                 reachable; it adds no interaction of its own. */}
@@ -303,8 +305,6 @@ export default function BlogPostPage() {
               onClick={routeInternalLinks}
               dangerouslySetInnerHTML={{ __html: toHtml(post.content) }}
             />
-
-            <SharePost title={post.title} />
 
             <p className="blog-article__back">
               <Link className="card__link" to="/blog">

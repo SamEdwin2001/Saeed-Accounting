@@ -463,12 +463,14 @@ a.blog-card__cat:hover {
 }
 
 /* ------------------------------------------------------------
-   Share row at the foot of a post
+   Share row under the date and categories, before the body. The meta line
+   above already leaves its own gap, so the row only rules itself off from
+   the text below.
    ------------------------------------------------------------ */
 .blog-share {
-  margin-top: 2.6rem;
-  padding-top: 1.6rem;
-  border-top: 1px solid var(--card-border);
+  margin-bottom: 2rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--card-border);
 }
 
 .blog-share__label {
@@ -538,14 +540,6 @@ a.blog-card__cat:hover {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-/* The share row already draws a rule above itself, so the "Back to all posts"
-   line directly below it must not draw a second one. */
-.blog-share + .blog-article__back {
-  margin-top: 1.6rem;
-  padding-top: 0;
-  border-top: 0;
 }
 
 .blog-article__back {
