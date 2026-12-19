@@ -18,10 +18,12 @@ import { Check, Facebook, LinkIcon, LinkedIn, WhatsApp, XLogo } from './Icons.js
 export default function SharePost({ title }) {
   const [canShare, setCanShare] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
   const timer = useRef(null)
 
   useEffect(() => {
     setCanShare(typeof navigator !== 'undefined' && typeof navigator.share === 'function')
+    setIsMobile(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))
   }, [])
 
   /* A pending "Copied" reset must not fire into an unmounted component. */
@@ -75,7 +77,11 @@ export default function SharePost({ title }) {
     {
       label: 'Share on WhatsApp',
       Icon: WhatsApp,
-      href: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`,
+      /* On a computer this opens WhatsApp Web with the message filled in. A
+         phone cannot use WhatsApp Web, so there the link opens the app. */
+      href: `https://${isMobile ? 'api' : 'web'}.whatsapp.com/send?text=${encodeURIComponent(
+        `${title} ${url}`,
+      )}`,
     },
     {
       label: 'Share on Facebook',
