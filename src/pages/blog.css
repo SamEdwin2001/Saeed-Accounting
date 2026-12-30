@@ -224,10 +224,12 @@ a.blog-card__cat:hover {
 
 /* The body is author-written HTML, so every tag it might contain needs a rule
    here — there is no component to hang classes off. */
+/* Matches the paragraph text of the posts written before this design: a fixed
+   16px rather than the fluid rem scale, so it stays the same on wide screens. */
 .blog-article__body {
-  font-size: 0.92rem;
-  line-height: 2;
-  color: var(--body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: #444;
 }
 
 .blog-article__body > *:first-child {
