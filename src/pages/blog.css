@@ -284,6 +284,16 @@ a.blog-card__cat:hover {
   padding-left: 1.4rem;
 }
 
+/* The site-wide reset strips markers from every <ul>; an article's lists need
+   them back, or the points read as loose indented lines. */
+.blog-article__body ul {
+  list-style: disc;
+}
+
+.blog-article__body ol {
+  list-style: decimal;
+}
+
 .blog-article__body li {
   margin-bottom: 0.5rem;
 }
